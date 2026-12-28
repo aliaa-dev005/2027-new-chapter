@@ -1,0 +1,6 @@
+{
+  "name": "بصمة · Basma — Year & Habit Studio",
+  "description": "A vibrant bilingual Arabic & English PWA for year tracking, habit building, voice journaling, and specialized AI coaching across 6 aesthetic theme worlds.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

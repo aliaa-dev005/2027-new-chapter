@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0077FF" />
+      <stop offset="52%" stop-color="#7B2CBF" />
+      <stop offset="100%" stop-color="#FF4DA6" />
+    </linearGradient>
+    <linearGradient id="page" x1="24" y1="48" x2="104" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#E6F4FF" stop-opacity="0.92" />
+    </linearGradient>
+    <linearGradient id="gold" x1="48" y1="16" x2="80" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE066" />
+      <stop offset="100%" stop-color="#FF9F1C" />
+    </linearGradient>
+  </defs>
+  <!-- Vibrant rounded badge -->
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)" />
+  <rect x="6" y="6" width="116" height="116" rx="28" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+
+  <!-- Soft radial glow behind compass/sparkle -->
+  <circle cx="64" cy="40" r="24" fill="#FFE066" fill-opacity="0.22" />
+
+  <!-- Compass ring motif -->
+  <circle cx="64" cy="40" r="16" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.88" />
+  <!-- Sparkle / Compass north star -->
+  <path d="M64 16L68.4 33.6L86 38L68.4 42.4L64 60L59.6 42.4L42 38L59.6 33.6L64 16Z" fill="url(#gold)" />
+  <circle cx="64" cy="38" r="3" fill="#FFFFFF" />
+
+  <!-- Subtle companion sparkles -->
+  <path d="M31 28L32.6 32.4L37 34L32.6 35.6L31 40L29.4 35.6L25 34L29.4 32.4L31 28Z" fill="#FFFFFF" fill-opacity="0.85" />
+  <path d="M97 24L98.3 27.7L102 29L98.3 30.3L97 34L95.7 30.3L92 29L95.7 27.7L97 24Z" fill="#FFE066" fill-opacity="0.92" />
+
+  <!-- Open Book motif representing "A New Chapter" -->
+  <path
+    d="M24 62C36 58 51 60 64 70C77 60 92 58 104 62V95C91 91 77 93 64 103C51 93 37 91 24 95V62Z"
+    fill="url(#page)"
+    stroke="#FFFFFF"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <!-- Book spine crease -->
+  <path d="M64 70V103" stroke="#7B2CBF" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.55" />
+  <!-- Subtle page lines -->
+  <path d="M34 73C42 71.5 50 72.5 56 76" stroke="#0077FF" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.45" />
+  <path d="M34 82C42 80.5 50 81.5 56 85" stroke="#0077FF" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.32" />
+  <path d="M94 73C86 71.5 78 72.5 72 76" stroke="#FF4DA6" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.45" />
+  <path d="M94 82C86 80.5 78 81.5 72 85" stroke="#FF4DA6" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.32" />
+</svg>
