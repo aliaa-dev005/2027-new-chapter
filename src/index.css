@@ -1,0 +1,277 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display-ar: "Amiri", "Readex Pro", Georgia, serif;
+  --font-body-ar: "Readex Pro", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-brand-en: "Playfair Display", Georgia, serif;
+  --font-body-en: "Plus Jakarta Sans", "Readex Pro", system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --theme-primary: #00C9B7;
+    --theme-secondary: #009688;
+    --theme-on-primary: #FFFFFF;
+    --theme-primary-rgb: 0, 201, 183;
+    --theme-canvas: #E6FBF8;
+    --theme-ink: #072B27;
+    --theme-muted: #295751;
+    --theme-glass: rgba(255, 255, 255, 0.65);
+    --theme-glass-strong: rgba(255, 255, 255, 0.78);
+    --theme-border: rgba(0, 201, 183, 0.35);
+    --theme-hairline: rgba(7, 43, 39, 0.10);
+    --theme-soft: rgba(255, 255, 255, 0.48);
+  }
+
+  html {
+    font-family: var(--font-body-ar);
+    color: var(--theme-ink);
+    background-color: var(--theme-canvas);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-body-ar);
+    line-height: 1.7;
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-body-en);
+    line-height: 1.55;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: var(--theme-canvas);
+    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  select {
+    color-scheme: light;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+  }
+
+  select option,
+  select optgroup {
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+
+  .dark select {
+    color-scheme: dark;
+    background-color: #0f172a;
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .dark select option,
+  .dark select optgroup {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+
+  /* Authentic, soft, flowing Arabic calligraphic headings */
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] .font-display {
+    font-family: var(--font-display-ar);
+    line-height: 1.55;
+    letter-spacing: 0;
+  }
+
+  html[lang="en"] h1,
+  html[lang="en"] h2,
+  html[lang="en"] h3,
+  html[lang="en"] .font-display {
+    font-family: var(--font-brand-en);
+    line-height: 1.25;
+  }
+
+  .font-brand-en {
+    font-family: var(--font-brand-en);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Crisp frosted glassmorphism surfaces letting vibrant wallpapers shine through */
+.glass-card {
+  background: var(--theme-glass);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  border: 1px solid var(--theme-border);
+  box-shadow:
+    0 12px 32px -12px rgba(var(--theme-primary-rgb), 0.16),
+    0 2px 10px -4px rgba(0, 0, 0, 0.08);
+  transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.glass-surface-strong {
+  background: var(--theme-glass-strong);
+  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  border: 1px solid var(--theme-border);
+  box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.10);
+}
+
+/* High-opacity (96%) solid modal surfaces to prevent background bleed-through */
+.modal-surface {
+  background-color: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border: 1px solid var(--theme-border);
+  box-shadow:
+    0 24px 64px -12px rgba(15, 23, 42, 0.36),
+    0 4px 16px -4px rgba(0, 0, 0, 0.14);
+}
+
+.dark .modal-surface {
+  background-color: rgba(2, 6, 23, 0.96);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 64px -12px rgba(0, 0, 0, 0.78),
+    0 4px 16px -4px rgba(0, 0, 0, 0.45);
+}
+
+.modal-surface .text-theme-muted {
+  color: #475569;
+}
+
+.dark .modal-surface .text-theme-muted {
+  color: #cbd5e1;
+}
+
+.theme-btn-primary {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+  color: var(--theme-on-primary);
+  box-shadow: 0 8px 20px -8px rgba(var(--theme-primary-rgb), 0.58);
+}
+
+.tabular-nums {
+  font-family: var(--font-body-en);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Animated water waves inside Water habit tracker */
+@keyframes wave-slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-wave {
+  animation: wave-slide 4.5s linear infinite;
+}
+
+.animate-wave-slow {
+  animation: wave-slide 7s linear infinite reverse;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Journal Flipbook & Scrapbook paper styles */
+.paper-plain {
+  background-color: #FFFDF8;
+  background-image:
+    radial-gradient(rgba(160, 130, 90, 0.06) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 252, 244, 0.96), rgba(249, 244, 232, 0.98));
+  background-size: 20px 20px, 100% 100%;
+}
+
+.paper-dotted {
+  background-color: #FFFDF8;
+  background-image: radial-gradient(rgba(var(--theme-primary-rgb), 0.34) 1.3px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+
+.paper-lined {
+  background-color: #FFFDF8;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 29px,
+    rgba(var(--theme-primary-rgb), 0.22) 30px
+  );
+  background-position: 0 12px;
+}
+
+.paper-tinted {
+  background: linear-gradient(
+    145deg,
+    #FCF3E8 0%,
+    #F9EBD9 55%,
+    #F4E3CD 100%
+  );
+}
+
+.book-perspective {
+  perspective: 1600px;
+}
+
+.book-stack-shadow {
+  box-shadow:
+    0 2px 0 #EFE8D8,
+    0 4px 0 #E4DAC4,
+    0 6px 0 #D8CCB2,
+    0 20px 44px -16px rgba(15, 23, 42, 0.32);
+}
+
+.dark .paper-plain {
+  background-color: #172033;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.dark .paper-dotted {
+  background-color: #172033;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+
+.dark .paper-lined {
+  background-color: #172033;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 29px,
+    rgba(255, 255, 255, 0.10) 30px
+  );
+  background-position: 0 12px;
+}
+
+.dark .paper-tinted {
+  background: linear-gradient(145deg, #241F36 0%, #1D243B 60%, #192238 100%);
+}
+
+.dark .book-stack-shadow {
+  box-shadow:
+    0 2px 0 #1E293B,
+    0 4px 0 #0F172A,
+    0 6px 0 #090E1A,
+    0 22px 48px -16px rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave,
+  .animate-wave-slow {
+    animation: none !important;
+  }
+}
